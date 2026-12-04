@@ -714,6 +714,133 @@ class ResourceActionsConfig
       actions: {
         create: { name: 'Create', description: 'Criar novos workspaces de projeto' }
       }
+    },
+
+    # === EVO RITMO SERVICE (automação de marketing; prefixo ritmo_ para não colidir com o Flow) ===
+    ritmo_journeys: {
+      name: 'Rítmo Journeys',
+      description: 'Jornadas do Rítmo: editor, publicação e execução',
+      actions: {
+        read: { name: 'View', description: 'Ver jornadas e o editor' },
+        create: { name: 'Create', description: 'Criar jornadas' },
+        update: { name: 'Update', description: 'Editar o rascunho de jornadas' },
+        delete: { name: 'Delete', description: 'Excluir jornadas' },
+        publish: { name: 'Publish', description: 'Publicar ou reverter o rascunho' },
+        toggle_active: { name: 'Toggle Active', description: 'Iniciar, pausar ou retomar jornadas' },
+        duplicate: { name: 'Duplicate', description: 'Duplicar jornadas' }
+      }
+    },
+
+    ritmo_segments: {
+      name: 'Rítmo Segments',
+      description: 'Segmentos de contatos do Rítmo',
+      actions: {
+        read: { name: 'View', description: 'Ver segmentos e seus contatos' },
+        create: { name: 'Create', description: 'Criar segmentos' },
+        update: { name: 'Update', description: 'Editar segmentos' },
+        delete: { name: 'Delete', description: 'Excluir segmentos' },
+        upload: { name: 'Upload', description: 'Enviar CSV para segmentos manuais' },
+        export: { name: 'Export', description: 'Baixar a lista de contatos do segmento' }
+      }
+    },
+
+    ritmo_user_properties: {
+      name: 'Rítmo User Properties',
+      description: 'Propriedades calculadas dos contatos no Rítmo',
+      actions: {
+        read: { name: 'View', description: 'Ver propriedades' },
+        create: { name: 'Create', description: 'Criar propriedades' },
+        update: { name: 'Update', description: 'Editar propriedades' },
+        delete: { name: 'Delete', description: 'Excluir propriedades' }
+      }
+    },
+
+    ritmo_templates: {
+      name: 'Rítmo Templates',
+      description: 'Templates de mensagem do Rítmo (e-mail, SMS, webhook, push)',
+      actions: {
+        read: { name: 'View', description: 'Ver templates' },
+        create: { name: 'Create', description: 'Criar templates' },
+        update: { name: 'Update', description: 'Editar o rascunho de templates' },
+        delete: { name: 'Delete', description: 'Excluir templates' },
+        publish: { name: 'Publish', description: 'Publicar ou reverter o rascunho' },
+        send_test: { name: 'Send Test', description: 'Enviar mensagem de teste' }
+      }
+    },
+
+    ritmo_broadcasts: {
+      name: 'Rítmo Broadcasts',
+      description: 'Disparos em massa do Rítmo',
+      actions: {
+        read: { name: 'View', description: 'Ver disparos' },
+        create: { name: 'Create', description: 'Criar disparos' },
+        update: { name: 'Update', description: 'Editar disparos' },
+        delete: { name: 'Delete', description: 'Excluir disparos' },
+        schedule: { name: 'Schedule', description: 'Agendar disparos' },
+        execute: { name: 'Execute', description: 'Disparar agora' },
+        pause: { name: 'Pause', description: 'Pausar disparos' },
+        resume: { name: 'Resume', description: 'Retomar disparos' },
+        cancel: { name: 'Cancel', description: 'Cancelar disparos' },
+        archive: { name: 'Archive', description: 'Arquivar disparos' }
+      }
+    },
+
+    ritmo_subscription_groups: {
+      name: 'Rítmo Subscription Groups',
+      description: 'Grupos de inscrição (opt-in e opt-out) do Rítmo',
+      actions: {
+        read: { name: 'View', description: 'Ver grupos e inscritos' },
+        create: { name: 'Create', description: 'Criar grupos' },
+        update: { name: 'Update', description: 'Editar grupos' },
+        delete: { name: 'Delete', description: 'Excluir grupos' },
+        upload: { name: 'Upload', description: 'Enviar CSV de inscritos' }
+      }
+    },
+
+    ritmo_contacts: {
+      name: 'Rítmo Contacts',
+      description: 'Contatos como o Rítmo os vê: propriedades, segmentos, eventos e entregas',
+      actions: {
+        read: { name: 'View', description: 'Ver contatos e suas fichas' },
+        delete: { name: 'Delete', description: 'Excluir os dados do contato no Rítmo' }
+      }
+    },
+
+    ritmo_events: {
+      name: 'Rítmo Events',
+      description: 'Eventos recebidos pelo Rítmo',
+      actions: {
+        read: { name: 'View', description: 'Ver eventos' },
+        export: { name: 'Export', description: 'Baixar eventos' }
+      }
+    },
+
+    ritmo_deliveries: {
+      name: 'Rítmo Deliveries',
+      description: 'Mensagens enviadas pelo Rítmo e seus status',
+      actions: {
+        read: { name: 'View', description: 'Ver entregas' },
+        export: { name: 'Export', description: 'Baixar entregas' }
+      }
+    },
+
+    ritmo_analysis: {
+      name: 'Rítmo Analysis',
+      description: 'Gráficos e indicadores de envio do Rítmo',
+      actions: {
+        read: { name: 'View', description: 'Ver a análise' }
+      }
+    },
+
+    ritmo_settings: {
+      name: 'Rítmo Settings',
+      description: 'Configurações do Rítmo: canais, provedores, chaves e integrações',
+      actions: {
+        read: { name: 'View', description: 'Ver configurações' },
+        update: { name: 'Update', description: 'Alterar configurações' },
+        manage_secrets: { name: 'Manage Secrets', description: 'Gerenciar segredos de provedores e webhooks' },
+        manage_api_keys: { name: 'Manage API Keys', description: 'Criar e excluir chaves de API do Rítmo' }
+      }
     }
   }.freeze
 
