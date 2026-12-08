@@ -841,6 +841,16 @@ class ResourceActionsConfig
         manage_secrets: { name: 'Manage Secrets', description: 'Gerenciar segredos de provedores e webhooks' },
         manage_api_keys: { name: 'Manage API Keys', description: 'Criar e excluir chaves de API do Rítmo' }
       }
+    },
+
+    # === ASSISTENTE (assistente de IA pessoal do DorsalCRM; fase 1 traz use e read) ===
+    assistente: {
+      name: 'Assistente',
+      description: 'Assistente de IA pessoal: conversas, arquivos e terminal',
+      actions: {
+        use: { name: 'Use', description: 'Usar o Assistente' },
+        read: { name: 'View', description: 'Ver o histórico das próprias sessões' }
+      }
     }
   }.freeze
 
