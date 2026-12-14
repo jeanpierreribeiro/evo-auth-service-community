@@ -92,6 +92,9 @@ class CreateAssistenteAdminRole < ActiveRecord::Migration[7.1]
       type: 'user'
     )
     ADMIN_PERMISSIONS.each do |key|
+      # Assistente removido em 14/12/2026 (20261214120000_remove_assistente):
+      # chaves fora do catálogo são puladas, para a migração continuar rodando num banco limpo.
+      next unless ResourceActionsConfig.valid_permission?(key)
       next if role.role_permissions_actions.exists?(permission_key: key)
 
       role.role_permissions_actions.create!(permission_key: key)
@@ -99,6 +102,10 @@ class CreateAssistenteAdminRole < ActiveRecord::Migration[7.1]
   end
 
   def grant_manage_to_admin_roles
+    # Assistente removido em 14/12/2026 (20261214120000_remove_assistente):
+    # chaves fora do catálogo são puladas, para a migração continuar rodando num banco limpo.
+    return unless ResourceActionsConfig.valid_permission?(MANAGE_KEY)
+
     ADMIN_TARGET_ROLE_KEYS.each do |role_key|
       role = Role.find_by(key: role_key)
       next unless role
