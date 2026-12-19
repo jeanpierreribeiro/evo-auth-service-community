@@ -841,6 +841,16 @@ class ResourceActionsConfig
         manage_secrets: { name: 'Manage Secrets', description: 'Gerenciar segredos de provedores e webhooks' },
         manage_api_keys: { name: 'Manage API Keys', description: 'Criar e excluir chaves de API do Rítmo' }
       }
+    },
+
+    # === EVO HELPERS SERVICE (Ajudantes) ===
+    helpers: {
+      name: 'Helpers',
+      description: 'Ajudantes de IA internos do DorsalCRM (/helpers)',
+      actions: {
+        use: { name: 'Use', description: 'Ver e conversar com Ajudantes liberados em /helpers' },
+        manage: { name: 'Manage', description: 'Criar, editar, arquivar e configurar Ajudantes, visibilidade, instruções, habilidades e automações' }
+      }
     }
   }.freeze
 

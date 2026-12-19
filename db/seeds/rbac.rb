@@ -125,7 +125,11 @@ agent_permissions = [
   # The Settings screen itself is gated by teams.manage (CRM-70), which the agent
   # does not hold: read alone cannot hide it, since teams.read is basic for everyone.
   'teams.read',
-  'inboxes.read'
+  'inboxes.read',
+  # Ajudantes (HC5): o usuário básico vê e conversa com os Ajudantes liberados
+  # em /helpers; criar, editar e configurar (helpers.manage) ficam com os papéis
+  # administrativos.
+  'helpers.use'
   # EVO-1938: administrative Settings resources (AI Agents/Bots/API keys/folders/
   # sessions, Integrations, Channels, Working Hours, Segments, Journeys, Campaigns)
   # are intentionally NOT granted to the default agent. The frontend routes/menu and
