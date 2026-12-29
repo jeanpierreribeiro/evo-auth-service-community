@@ -1,14 +1,17 @@
 class OauthAuthorizationController < Doorkeeper::AuthorizationsController
-  before_action :authenticate_user!
+  skip_before_action :authenticate_resource_owner!, raise: false
 
-  private
-
-  def authenticate_user!
-    # Use Devise authentication
-    redirect_to new_user_session_path unless user_signed_in?
+  def new
+    frontend_url = ENV.fetch('FRONTEND_URL', 'http://localhost:5173')
+    query = request.query_string
+    redirect_to "#{frontend_url}/oauth/authorize#{"?#{query}" if query.present?}", allow_other_host: true
   end
 
-  def current_resource_owner
-    current_user if user_signed_in?
+  def create
+    head :not_found
+  end
+
+  def destroy
+    head :not_found
   end
 end
