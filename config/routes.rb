@@ -23,13 +23,6 @@ Rails.application.routes.draw do
   # OAuth Callback routes
   get '/oauth/callback',  to: 'oauth#callback'
   get '/oauth/token_info',to: 'oauth#token_info'
-  get '/oauth/accounts',  to: 'oauth#accounts'
-
-  # RFC 7591 - Dynamic Client Registration
-  post '/oauth/register', to: 'oauth#register'
-
-  # Dynamic OAuth API routes
-  post '/api/v1/dynamic_oauth/validate_client', to: 'api/v1/dynamic_oauth#validate_dynamic_client'
 
   # AUTH STARTS
   mount_devise_token_auth_for 'User', at: 'auth', controllers: {
@@ -43,6 +36,8 @@ Rails.application.routes.draw do
   # API Routes
   namespace :api do
     namespace :v1 do
+      get 'auth/oauth_authorization', to: 'oauth_authorizations#show'
+      post 'auth/oauth_authorization', to: 'oauth_authorizations#create'
       # Diretório interno de Empréstimos: credencial dedicada e token do operador.
       post 'internal/loans-directory/search', to: 'loans_directory#search'
       post 'internal/loans-directory/resolve', to: 'loans_directory#resolve'

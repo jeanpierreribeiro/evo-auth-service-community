@@ -14,13 +14,6 @@ Doorkeeper.configure do
   # Custom application model
   application_class 'OauthApplication'
 
-  # Define a custom method to authenticate the client
-  # It can be used to pass extra information to applications
-  resource_owner_from_credentials do |_routes|
-    user = User.from_email(params[:username])
-    user if user&.valid_password?(params[:password])
-  end
-
   # Configure token expiration times from environment variables
   access_token_expires_in ENV.fetch('OAUTH_TOKEN_EXPIRES_IN', 7200).to_i.seconds
   
@@ -126,7 +119,7 @@ Doorkeeper.configure do
   # "password"           => Resource Owner Password Credentials Grant Flow
   # "client_credentials" => Client Credentials Grant Flow
   #
-  grant_flows %w[authorization_code client_credentials password]
+  grant_flows %w[authorization_code]
 
   # WWW-Authenticate Realm (default "Doorkeeper").
   realm 'Evolution API'
